@@ -1,0 +1,19 @@
+body {
+    background-color: pink;
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    background-color: lightpink;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.btn-primary {
+    background-color: #28a745;
+    border-color: #218838;
+}
+
+.btn-primary:hover {
+    background-color: #218838;
+}
