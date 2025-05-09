@@ -9,6 +9,8 @@ $routes->get('/', 'Home::index');
 $routes->get('recipes', 'Recipes::index');
 
 // OnlyCakes
+$routes->get('recipes/view/(:num)', 'Recipes::view/$1');
+
 
 $routes->get('recipes', 'Recipes::index');
 $routes->get('recipes/search', 'Recipes::search');

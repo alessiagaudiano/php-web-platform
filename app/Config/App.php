@@ -16,7 +16,7 @@ class App extends BaseConfig
      *
      * E.g., http://example.com/
      */
-    public $baseURL = 'http://localhost/onlycakes/public/';
+    public $baseURL = 'http://localhost/only_Cakes_Codeigniter/public/';
 
     /**
      * Allowed Hostnames in the Site URL other than the hostname in the baseURL.
