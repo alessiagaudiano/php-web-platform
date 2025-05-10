@@ -24,21 +24,21 @@ $routes->get('recipes/delete/(:num)', 'RecipesController::delete/$1', ['filter' 
 service('auth')->routes($routes);
 
 // Auth routes
-$routes->group('auth', function ($routes) {
-    $routes->get('login', 'Auth::login');
-    $routes->post('attemptLogin', 'Auth::attemptLogin');
-    $routes->get('register', 'Auth::register');
-    $routes->post('attemptRegister', 'Auth::attemptRegister');
-    $routes->get('logout', 'Auth::logout');
-    $routes->post('logout', 'Auth::logout');
-});
-
-// Admin routes
-$routes->group('admin', ['filter' => 'auth:admin'], function ($routes) {
-    $routes->get('/', 'Admin::dashboard');
-    $routes->get('users', 'Admin::users');
-    $routes->get('recipes', 'Admin::recipes');
-});
+//$routes->group('auth', function ($routes) {
+//    $routes->get('login', 'Auth::login');
+//    $routes->post('attemptLogin', 'Auth::attemptLogin');
+//    $routes->get('register', 'Auth::register');
+//    $routes->post('attemptRegister', 'Auth::attemptRegister');
+//    $routes->get('logout', 'Auth::logout');
+//    $routes->post('logout', 'Auth::logout');
+//});
+//
+//// Admin routes
+//$routes->group('admin', ['filter' => 'auth:admin'], function ($routes) {
+//    $routes->get('/', 'Admin::dashboard');
+//    $routes->get('users', 'Admin::users');
+//    $routes->get('recipes', 'Admin::recipes');
+//});
 
 
 

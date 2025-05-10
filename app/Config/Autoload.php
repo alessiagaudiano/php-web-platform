@@ -41,6 +41,10 @@ class Autoload extends AutoloadConfig
      */
     public $psr4 = [
         APP_NAMESPACE => APPPATH,
+
+        //Neue Zeilen
+        'Config'      => APPPATH . 'Config',
+        'CodeIgniter\Shield' => ROOTPATH . 'vendor/codeigniter4/shield/src',
     ];
 
     /**
