@@ -11,7 +11,7 @@
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container">
-        <a class="navbar-brand" href="<?= site_url() ?>">OnlyCakes🍰</a>
+        <a class="navbar-brand" href="<?= site_url('recipes') ?>">OnlyCakes🍰</a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
             <span class="navbar-toggler-icon"></span>
         </button>
@@ -20,14 +20,14 @@
                 <li class="nav-item">
                     <a class="nav-link" href="<?= site_url('recipes') ?>">Recipes</a>
                 </li>
-                <?php if (logged_in()): ?>
+                <?php if (auth()->loggedIn()) : ?>
                     <li class="nav-item">
                         <a class="nav-link" href="<?= site_url('recipes/create') ?>">Add Recipe</a>
                     </li>
                 <?php endif; ?>
             </ul>
             <ul class="navbar-nav">
-                <?php if (!logged_in()): ?>
+                <?php if (!auth()->loggedIn()) : ?>
                     <li class="nav-item">
                         <a class="nav-link" href="<?= site_url('login') ?>">Login</a>
                     </li>
@@ -35,17 +35,24 @@
                         <a class="nav-link" href="<?= site_url('register') ?>">Register</a>
                     </li>
                 <?php else: ?>
-                    <?php if (in_groups('admin')): ?>
+                    <?php if (auth()->loggedIn() && auth()->user()->role === 'admin') : ?>
                         <li class="nav-item">
                             <a class="nav-link text-danger" href="<?= site_url('admin') ?>">Admin Panel</a>
                         </li>
                     <?php endif; ?>
-                    <li class="nav-item">
-                        <span class="navbar-text mr-3">Hello, <?= user()->username ?></span>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('logout') ?>">Logout</a>
-                    </li>
+                    <?php if (auth()->loggedIn()) : ?>
+                        <li class="nav-item">
+                            <span class="navbar-text mr-3">Hello, <?= esc(auth()->user()->username) ?></span>
+                        </li>
+                        <li class="nav-item">
+                            <form method="post" action="<?= site_url('logout') ?>" class="d-inline">
+                                <?= csrf_field() ?>
+                                <button type="submit" class="btn btn-link nav-link" style="display: inline; padding: 0; border: none; background: none;">
+                                    Logout
+                                </button>
+                            </form>
+                        </li>
+                    <?php endif; ?>
                 <?php endif; ?>
             </ul>
         </div>

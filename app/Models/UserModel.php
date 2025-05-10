@@ -2,6 +2,8 @@
 
 use CodeIgniter\Model;
 use CodeIgniter\Shield\Models\UserModel as ShieldUserModel;
+use App\Entities\User;
+
 
 class UserModel extends ShieldUserModel
 {

@@ -3,7 +3,7 @@
 use App\Models\RecipeModel;
 use App\Models\IngredientModel;
 
-class Recipes extends BaseController
+class RecipesController extends BaseController
 {
     protected $recipeModel;
     protected $ingredientModel;
@@ -57,20 +57,6 @@ class Recipes extends BaseController
         return view('recipes/view', $data);
     }
 
-//    public function view($id)
-//    {
-//        $recipe = $this->recipeModel->getRecipeWithIngredients($id);
-//
-//        if (!$recipe) {
-//            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
-//        }
-//
-//        return view('recipes/view', [
-//            'recipe' => $recipe,
-//            'title' => $recipe['name']
-//        ]);
-//    }
-//    
 
     // Other methods: create, edit, delete, etc.
     public function edit($id)
