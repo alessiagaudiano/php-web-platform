@@ -45,12 +45,7 @@
                             <span class="navbar-text mr-3">Hello, <?= esc(auth()->user()->username) ?></span>
                         </li>
                         <li class="nav-item">
-                            <form method="post" action="<?= site_url('logout') ?>" class="d-inline">
-                                <?= csrf_field() ?>
-                                <button type="submit" class="btn btn-link nav-link" style="display: inline; padding: 0; border: none; background: none;">
-                                    Logout
-                                </button>
-                            </form>
+                            <a class="nav-link" href="<?= site_url('logout') ?>">Logout</a>
                         </li>
                     <?php endif; ?>
                 <?php endif; ?>
