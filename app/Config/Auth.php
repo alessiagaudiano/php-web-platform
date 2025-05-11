@@ -40,6 +40,9 @@ class Auth extends ShieldAuth
     public const RECORD_LOGIN_ATTEMPT_FAILURE = 1; // Record only failures
     public const RECORD_LOGIN_ATTEMPT_ALL     = 2; // Record all login attempts
 
+    public string $userEntity = \App\Entities\User::class;
+
+
     /**
      * --------------------------------------------------------------------
      * View files
@@ -74,9 +77,9 @@ class Auth extends ShieldAuth
      * to apply any logic you may need.
      */
     public array $redirects = [
-        'register'          => '/',
-        'login'             => '/',
-        'logout'            => 'login',
+        'register'          => 'recipes',
+        'login'             => 'recipes',
+        'logout'            => 'recipes',
         'force_reset'       => '/',
         'permission_denied' => '/',
         'group_denied'      => '/',
@@ -474,6 +477,7 @@ class Auth extends ShieldAuth
 
         return $this->getUrl($url);
     }
+
 
     /**
      * Returns the URL the user should be redirected to

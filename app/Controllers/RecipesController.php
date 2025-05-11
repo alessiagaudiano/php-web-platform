@@ -3,7 +3,7 @@
 use App\Models\RecipeModel;
 use App\Models\IngredientModel;
 
-class Recipes extends BaseController
+class RecipesController extends BaseController
 {
     protected $recipeModel;
     protected $ingredientModel;
@@ -57,20 +57,6 @@ class Recipes extends BaseController
         return view('recipes/view', $data);
     }
 
-//    public function view($id)
-//    {
-//        $recipe = $this->recipeModel->getRecipeWithIngredients($id);
-//
-//        if (!$recipe) {
-//            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
-//        }
-//
-//        return view('recipes/view', [
-//            'recipe' => $recipe,
-//            'title' => $recipe['name']
-//        ]);
-//    }
-//    
 
     // Other methods: create, edit, delete, etc.
     public function edit($id)
@@ -124,7 +110,19 @@ class Recipes extends BaseController
         if (!$this->validate($rules)) {
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
+        $data = [
+            'name'         => $this->request->getPost('name'),
+            'ingredients'  => $this->request->getPost('ingredients'),
+            'difficulty'   => $this->request->getPost('difficulty'),
+            'instructions' => $this->request->getPost('instructions'),
+            'user_id'      => auth()->id() // falls du Benutzer speicherst
+        ];
 
+        // Modell laden und speichern
+        $recipeModel = new RecipeModel(); // oder dein Modellname
+        $recipeModel->insert($data);
+
+        return redirect()->to('/recipes')->with('message', 'Rezept erfolgreich gespeichert!');
         // Process form data and save to database
         // Redirect to recipe list or show success message
     }
