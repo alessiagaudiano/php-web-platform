@@ -21,6 +21,7 @@ class UserModel extends ShieldUserModel
     ];
     protected $useTimestamps = true;
     protected $useSoftDeletes = true;
+    protected $returnType = 'array';
 
     protected $validationRules = [
         'username' => 'required|min_length[3]|max_length[30]|is_unique[users.username,id,{id}]',

@@ -2,6 +2,7 @@
 
 use App\Models\RecipeModel;
 use App\Models\IngredientModel;
+use Config\Database;
 
 class RecipesController extends BaseController
 {
@@ -75,6 +76,7 @@ class RecipesController extends BaseController
 
     public function update($id)
     {
+        // Validierungsregeln
         $rules = [
             'name' => 'required|min_length[3]|max_length[255]',
             'ingredients' => 'required',
@@ -82,16 +84,35 @@ class RecipesController extends BaseController
             'instructions' => 'required'
         ];
 
+        // Formularvalidierung
         if (!$this->validate($rules)) {
+            // Im Fehlerfall zurück zum Formular mit den Eingabewerten und Fehlernachrichten
             return redirect()->back()->withInput()->with('errors', $this->validator->getErrors());
         }
 
-        // Process update logic here
-        // Then redirect with success message
+        // Rezeptmodell instanziieren
+        $recipeModel = new RecipeModel();
+
+        // Rezeptdaten aus dem Formular holen
+        $data = [
+            'name' => $this->request->getPost('name'),
+            'difficulty' => $this->request->getPost('difficulty'),
+            'instructions' => $this->request->getPost('instructions'),
+            // Hier kannst du auch 'ingredients' oder andere Felder hinzufügen, je nach Bedarf
+        ];
+
+        // Rezept in der Datenbank aktualisieren
+        if (!$recipeModel->update($id, $data)) {
+            // Wenn das Rezept nicht gefunden wurde oder ein Fehler bei der Aktualisierung auftritt
+            throw new \CodeIgniter\Exceptions\PageNotFoundException('Rezept nicht gefunden oder Fehler bei der Aktualisierung');
+        }
+
+        // Erfolgreiche Aktualisierung und Weiterleitung
         return redirect()->to("/recipes/$id")->with('message', 'Recipe updated successfully');
     }
-    
-    
+
+
+
     public function create()
     {
         return view('recipes/create', [

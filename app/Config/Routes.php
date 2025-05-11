@@ -19,6 +19,7 @@ $routes->post('recipes/store', 'RecipesController::store', ['filter' => 'auth'])
 $routes->get('recipes/view/(:num)', 'RecipesController::view/$1');
 $routes->get('recipes/edit/(:num)', 'RecipesController::edit/$1', ['filter' => 'auth']);
 $routes->post('recipes/update/(:num)', 'RecipesController::update/$1', ['filter' => 'auth']);
+$routes->post('recipes/update/(:num)', 'RecipesController::update/$1');
 $routes->get('recipes/delete/(:num)', 'RecipesController::delete/$1', ['filter' => 'auth']);
 
 service('auth')->routes($routes);
