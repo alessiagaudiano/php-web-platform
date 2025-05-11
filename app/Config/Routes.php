@@ -23,7 +23,6 @@ $routes->get('recipes/delete/(:num)', 'RecipesController::delete/$1', ['filter' 
 
 service('auth')->routes($routes);
 
-
 // Auth routes
 //$routes->group('auth', function ($routes) {
 //    $routes->get('login', 'Auth::login');
