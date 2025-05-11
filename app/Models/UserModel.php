@@ -21,6 +21,7 @@ class UserModel extends ShieldUserModel
     ];
     protected $useTimestamps = true;
     protected $useSoftDeletes = true;
+    protected $returnType = 'array';
 
     protected $validationRules = [
         'username' => 'required|min_length[3]|max_length[30]|is_unique[users.username,id,{id}]',
@@ -29,8 +30,29 @@ class UserModel extends ShieldUserModel
         'role'     => 'required|in_list[user,admin]'
     ];
 
-    protected $beforeInsert = ['hashPassword'];
-    protected $beforeUpdate = ['hashPassword'];
+//    protected $beforeInsert = ['hashPassword'];
+//    protected $beforeUpdate = ['hashPassword'];
+
+    public function __construct()
+    {
+        parent::__construct();
+    }
+
+    // Methode zum Hashen des Passworts
+    protected function hashPassword(array $data)
+    {
+        // Hashen des Passworts vor dem Einfügen
+        if (isset($data['data']['password'])) {
+            $data['data']['password'] = password_hash($data['data']['password'], PASSWORD_BCRYPT);
+        }
+        return $data;
+    }
+
+    public function create_user($data)
+    {
+        // Daten in die Tabelle 'user' einfügen
+        $this->db->insert('user', $data);
+    }
 
     /**
      * Get user by username with role
@@ -89,15 +111,15 @@ class UserModel extends ShieldUserModel
     /**
      * Automatically hash passwords before insert/update
      */
-    protected function hashPassword(array $data)
-    {
-        if (!isset($data['data']['password'])) {
-            return $data;
-        }
-
-        $data['data']['password'] = password_hash($data['data']['password'], PASSWORD_DEFAULT);
-        return $data;
-    }
+//    protected function hashPassword(array $data)
+//    {
+//        if (!isset($data['data']['password'])) {
+//            return $data;
+//        }
+//
+//        $data['data']['password'] = password_hash($data['data']['password'], PASSWORD_DEFAULT);
+//        return $data;
+//    }
 
     /**
      * Count recipes by user

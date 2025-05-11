@@ -11,13 +11,14 @@ class RecipeModel extends Model
 
     public function getRecipesWithIngredients()
     {
+
         $builder = $this->db->table('recipes r');
         $builder->select('r.*, u.username, GROUP_CONCAT(i.name SEPARATOR ", ") as ingredients');
-        $builder->join('users u', 'u.id = r.user_id');
-        $builder->join('recipe_ingredients ri', 'ri.recipe_id = r.id');
-        $builder->join('ingredients i', 'i.id = ri.ingredient_id');
+        $builder->join('users u', 'u.id = r.user_id', 'left');
+        $builder->join('recipe_ingredients ri', 'ri.recipe_id = r.id', 'left');
+        $builder->join('ingredients i', 'i.id = ri.ingredient_id', 'left');
         $builder->groupBy('r.id');
-       // $builder->orderBy('r.created_at', 'DESC');
+
 
         return $builder->get()->getResultArray();
     }
