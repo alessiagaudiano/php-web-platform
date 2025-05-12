@@ -108,7 +108,7 @@ class RecipesController extends BaseController
         }
 
         // Erfolgreiche Aktualisierung und Weiterleitung
-        return redirect()->to("/recipes/$id")->with('message', 'Recipe updated successfully');
+        return redirect()->to(base_url("recipes/view/$id"))->with('message', 'Recipe updated successfully');
     }
 
 
