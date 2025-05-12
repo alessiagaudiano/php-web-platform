@@ -9,50 +9,64 @@
     <link rel="icon" href="<?= base_url('assets/images/favicon.ico') ?>">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container">
-        <a class="navbar-brand" href="<?= site_url('recipes') ?>">OnlyCakes🍰</a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav mr-auto">
-                <li class="nav-item">
-                    <a class="nav-link" href="<?= site_url('recipes') ?>">Recipes</a>
-                </li>
-                <?php if (auth()->loggedIn()) : ?>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('recipes/create') ?>">Add Recipe</a>
-                    </li>
-                <?php endif; ?>
-            </ul>
-            <ul class="navbar-nav">
-                <?php if (!auth()->loggedIn()) : ?>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('login') ?>">Login</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?= site_url('register') ?>">Register</a>
-                    </li>
-                <?php else: ?>
-                    <?php if (auth()->loggedIn() && auth()->user()->role === 'admin') : ?>
-                        <li class="nav-item">
-                            <a class="nav-link text-danger" href="<?= site_url('admin') ?>">Admin Panel</a>
-                        </li>
-                    <?php endif; ?>
-                    <?php if (auth()->loggedIn()) : ?>
-                        <li class="nav-item">
-                            <span class="navbar-text mr-3">Hello, <?= esc(auth()->user()->username) ?></span>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="<?= site_url('logout') ?>">Logout</a>
-                        </li>
-                    <?php endif; ?>
-                <?php endif; ?>
-            </ul>
-        </div>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!-- Navbar  Style -->
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!-- Compact OnlyCakes Banner -->
+<nav class="navbar navbar-expand-lg" style="
+    background-color: #f5b0c2;
+    padding: 0.5rem 1.2rem; /* reduced by ~25% */
+    font-family: 'Comfortaa', cursive;
+    border-bottom: none;
+    box-shadow: none;
+">
+  <div class="container d-flex justify-content-between align-items-center">
+    <a class="navbar-brand" href="<?= site_url('recipes') ?>" style="
+        font-size: 1.35rem; /* reduced by ~25% */
+        font-weight: 700;
+        color: white;
+        text-decoration: none;
+    ">
+      OnlyCakes 🍰
+    </a>
+    <div class="d-flex">
+      <?php if (!auth()->loggedIn()) : ?>
+        <a href="<?= site_url('login') ?>" style="
+            color: white;
+            font-weight: 600;
+            margin-left: 0.9rem;
+            font-size: 0.8rem;
+            text-decoration: none;
+            line-height: 1.2;
+        ">Login</a>
+        <a href="<?= site_url('register') ?>" style="
+            color: white;
+            font-weight: 600;
+            margin-left: 0.9rem;
+            font-size: 0.8rem;
+            text-decoration: none;
+            line-height: 1.2;
+        ">Register</a>
+      <?php else: ?>
+        <a href="<?= site_url('logout') ?>" style="
+            color: white;
+            font-weight: 600;
+            margin-left: 0.9rem;
+            font-size: 0.8rem;
+            text-decoration: none;
+            line-height: 1.2;
+        ">Logout</a>
+      <?php endif; ?>
     </div>
+  </div>
 </nav>
+
+
 
 <main class="py-4">
     <?= $this->renderSection('content') ?>
