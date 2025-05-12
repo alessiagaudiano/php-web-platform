@@ -91,7 +91,7 @@
 
         <?php foreach ($comments as $comment): ?>
             <div id="comment-<?= $comment['id'] ?>">
-                <?php if (auth()->loggedIn() && auth()->user()->username === $comment['user']): ?>
+                <?php if (auth()->loggedIn() && (auth()->user()->username === $comment['user'] || auth()->user()->role === 'admin')): ?>
                     <form id="edit-form-<?= $comment['id'] ?>" action="<?= base_url('comments/edit/' . $comment['id']) ?>" method="post" style="display: none;">
                         <textarea name="comment" class="form-control" rows="2"><?= esc($comment['comment']) ?></textarea>
                         <button type="submit" class="btn btn-sm btn-success">💾Save</button>
@@ -103,7 +103,7 @@
                 <strong><?= esc($comment['user']) ?></strong> <small class="text-muted"><?= $comment['created_at'] ?></small>
                 
 
-                <?php if (auth()->loggedIn() && auth()->user()->username === $comment['user']): ?>
+                <?php if (auth()->loggedIn() && (auth()->user()->username === $comment['user'] || auth()->user()->role === 'admin')): ?>
                     <button class="btn btn-sm btn-link" onclick="editComment(<?= $comment['id'] ?>)">✏️Edit</button>
                     <a href="<?= base_url('comments/delete/' . $comment['id']) ?>" class="btn btn-sm btn-link text-danger" onclick="return confirm('Are you sure?')">🗑️ Delete</a>
                 <?php endif; ?>
