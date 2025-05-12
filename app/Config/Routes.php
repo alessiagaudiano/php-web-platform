@@ -22,6 +22,10 @@ $routes->post('recipes/update/(:num)', 'RecipesController::update/$1', ['filter'
 $routes->post('recipes/update/(:num)', 'RecipesController::update/$1');
 $routes->get('recipes/delete/(:num)', 'RecipesController::delete/$1', ['filter' => 'auth']);
 
+$routes->post('recipes/comment/(:num)', 'RecipesController::addComment/$1');
+$routes->match(['get', 'post'], 'comments/edit/(:num)', 'RecipesController::editComment/$1');
+$routes->get('comments/delete/(:num)', 'RecipesController::deleteComment/$1');
+
 service('auth')->routes($routes);
 
 // Auth routes

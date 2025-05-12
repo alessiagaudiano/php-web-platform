@@ -44,7 +44,7 @@ class RecipesController extends BaseController
         return view('recipes/index', $data);
     }
 
-    public function view($id)
+    public function show($id)
     {
         $recipe = $this->recipeModel->getRecipeWithIngredients($id);
 
@@ -197,4 +197,89 @@ class RecipesController extends BaseController
 
         return redirect()->to('/recipes')->with('message', 'Rezept erfolgreich gespeichert!');
     }
+
+
+    public function view($id)           //errores prob
+    {
+        $recipeModel = new \App\Models\RecipeModel();
+        $commentModel = new \App\Models\CommentModel();
+
+        $recipe = $recipeModel
+            ->join ('users', 'users.id = user_id')
+            ->find($id);
+    
+        if (empty($recipe)) {
+            throw new \CodeIgniter\Exceptions\PageNotFoundException('Recipe not found');
+        }
+
+        /*$comments = $commentModel                     use this if id
+            ->where('recipe_id', $id)
+            ->join('users', 'users.id = comments.user')
+            ->select('comments.*, users.username')
+            ->orderBy('created_at', 'DESC')
+            ->findAll();*/
+        
+        $comments = $commentModel
+            ->where('recipe_id', $id)
+            ->select('comments.*')
+            ->orderBy('created_at', 'DESC')
+            ->findAll();
+
+        $ingredients = $this->ingredientModel->getByRecipe($id);
+
+        return view('recipes/view', [
+            'recipe' => $recipe,
+            'comments' => $comments,
+            'ingredients' => $ingredients
+        ]);
+    }
+
+    public function addComment($recipeId)
+    {
+        $commentModel = new \App\Models\CommentModel();
+
+        $commentModel->save([
+            'recipe_id' => $recipeId,
+            'user' => auth()->user()->username,
+            'comment' => $this->request->getPost('comment'),
+        ]);
+
+        return redirect()->to("/recipes/view/$recipeId");
+    }
+
+    public function editComment($id)
+    {
+        $commentModel = new \App\Models\CommentModel();
+        $comment = $commentModel->find($id);
+     
+        if (!$comment || auth()->user()->username!== $comment['user']) {
+            return redirect()->back()->with('error', 'Unauthorized');
+        }
+        
+        if ($this->request->getPost()) {
+            $comment['comment'] = $this->request->getPost('comment');
+            $comment['id'] = $id; // Add this line
+            $commentModel->save($comment);
+
+            return redirect()->to("/recipes/view/" . $comment['recipe_id']);
+        }
+
+        return redirect()->to("/recipes/view/" . $comment['recipe_id']);
+    }
+
+    public function deleteComment($id)
+    {
+        $commentModel = new \App\Models\CommentModel();
+        $comment = $commentModel->find($id);
+
+        if (!$comment || auth()->user()->username !== $comment['user']) {
+            return redirect()->back()->with('error', 'Unauthorized');
+        }
+
+        $recipeId = $comment['recipe_id'];
+        $commentModel->delete($id);
+
+        return redirect()->to("/recipes/view/$recipeId");
+    }
+
 }
