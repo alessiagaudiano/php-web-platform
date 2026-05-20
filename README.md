@@ -1,68 +1,118 @@
-# CodeIgniter 4 Application Starter
+# php-web-platform
 
-## What is CodeIgniter?
+A dynamic web platform built with **CodeIgniter**, developed as part of a university web development course. The project covers the full lifecycle of a PHP MVC application: database design, authentication, role-based access control, CRUD operations, and secure data handling.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+---
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+## Technical Highlights
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+- **MVC architecture** enforced by CodeIgniter 4's structure (Controllers, Models, Views)
+- **Authentication & session management** via CodeIgniter Shield: email/password login, bcrypt password hashing (`$2y$12$` cost factor), login history tracking
+- **Role-based access control** with `admin` and `user` roles managed through Shield's groups system
+- **Relational database design**: normalized schema with foreign keys, cascading deletes, and a many-to-many join table (`recipe_ingredients`)
+- **BLOB image storage** directly in MySQL
+- **Environment-based configuration** via `.env` — credentials kept out of source control
+- **Web root isolation**: `index.php` served exclusively from `public/`, keeping application logic and framework internals unexposed
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+---
 
-## Installation & updates
+## Tech Stack
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+| Layer        | Technology              |
+|--------------|-------------------------|
+| Framework    | CodeIgniter 4           |
+| Auth         | CodeIgniter Shield      |
+| Database     | MySQL                   |
+| Language     | PHP 8.2+                |
+| Frontend     | HTML, CSS, JavaScript   |
+| Dependency management | Composer       |
+------------------------------------------
+---
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+
+
+## Project Structure
+
+```
+php-web-platform/
+├── app/
+│   ├── Controllers/   # Request handling and routing logic
+│   ├── Models/        # Data access layer (Query Builder)
+│   ├── Views/         # PHP templates
+│   └── Config/        # App, database, auth configuration
+├── public/            # Web root — only this folder is exposed
+├── system/            # CodeIgniter 4 core (unmodified)
+├── tests/             # PHPUnit test suite
+├── vendor/            # Composer-managed dependencies
+├── writable/          # Runtime: logs, cache, uploads
+├── mi_base.sql        # Full schema + seed data
+├── composer.json
+├── env                # Environment config template
+└── spark              # CodeIgniter CLI tool
+```
+
+---
 
 ## Setup
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+### Requirements
 
-## Important Change with index.php
+- PHP **8.2+**
+- MySQL / MariaDB
+- Composer
+- PHP extensions: `intl`, `mbstring`, `mysqlnd`, `json`
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+### Installation
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+```bash
+git clone https://github.com/alessiagaudiano/php-web-platform.git
+cd php-web-platform
+composer install
+cp env .env
+```
 
-**Please** read the user guide for a better explanation of how CI4 works!
+Edit `.env`:
 
-## Repository Management
+```ini
+app.baseURL = 'http://localhost:8080/'
+database.default.hostname = localhost
+database.default.database = mi_base
+database.default.username = your_user
+database.default.password = your_password
+database.default.DBDriver = MySQLi
+```
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+Import the schema:
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+```bash
+mysql -u your_user -p mi_base < mi_base.sql
+```
 
-## Server Requirements
+Start the dev server:
 
-PHP version 8.1 or higher is required, with the following extensions installed:
+```bash
+php spark serve
+```
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+### Web Server
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - If you are still using PHP 7.4 or 8.0, you should upgrade immediately.
-> - The end of life date for PHP 8.1 will be December 31, 2025.
+Point the document root to `public/`:
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+```apache
+<VirtualHost *:80>
+    DocumentRoot /path/to/php-web-platform/public
+    ServerName php-web-platform.local
+</VirtualHost>
+```
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+
+## Academic Note
+
+This repository serves as a public technical showcase for academic project at **Universidad de Cádiz**. The project was developed in collaboration with:
+* **CasMicMue**
+* **FranNavarroTH**
+* **amancio-gutierrez**
+
+
+---
+
